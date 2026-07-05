@@ -6,8 +6,7 @@ spring:
     name: ms-gateway
   cloud:
     gateway:
-      routes: # Lista de reglas de enrutamiento
-        
+      routes:
         # ─── Ruta para ms-productos ─────────────────────────
         - id: productos-route
           uri: lb://catalogo
@@ -20,18 +19,21 @@ spring:
           predicates:
             - Path=/api/tiendas/**
 
-        # ─── Ruta para ms-carrito ───────────────────────────
-        - id: carrito-route
-          uri: lb://carrito
+        # ─── Ruta para ms-proveedores ───────────────────────
+        - id: proveedores-route
+          uri: lb://proveedores
           predicates:
-            - Path=/api/carrito/**
+            - Path=/api/proveedores/**
 
 eureka:
   client:
     service-url:
-      defaultZone: http://eureka-server:8761/eureka/
+      defaultZone: http://100.57.30.218:8761/eureka/
   instance:
     prefer-ip-address: true
+    ip-address: 100.57.30.218
+    hostname: 100.57.30.218
+    instance-id: ${eureka.instance.ip-address}:${spring.application.name}:${server.port}
 
 logging:
   level:
